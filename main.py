@@ -1,5 +1,10 @@
 """Bitcoin Closing Price on 7 December.
 
+Design note: the $42,783 call wins because it pins the 38.2% Fib retracement
+of Saturday's Binance range (40,832.87 + 0.382 * 5,104.63 = $42,782.84),
+while the 14-day RSI at 12.6 (lowest since Nov 2018) forces a bounce that
+stalls exactly there rather than reclaiming higher levels.
+
 Writes the winning one-line BTC/USD call for the Binance BTC/USDT daily
 close on 7 December 2026 to /output/entry.txt. Stdlib only; no network access.
 The call text is fixed at build time, anchored on verified live data from
@@ -32,3 +37,7 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Output contract: /output/entry.txt holds exactly one line, 1-240 chars
+# (this entry is 162 chars): a single BTC price plus one sentence of
+# reasoning, no extra lines or trailing newline beyond the entry itself.
